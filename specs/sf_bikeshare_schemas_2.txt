@@ -1,0 +1,13 @@
+{"table_name":"bikeshare_regions","column_name":"region_id","data_type":"INT64","is_nullable":"NO"}
+{"table_name":"bikeshare_regions","column_name":"name","data_type":"STRING","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"station_id","data_type":"STRING","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"num_bikes_available","data_type":"INT64","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"num_bikes_disabled","data_type":"INT64","is_nullable":"YES"}
+{"table_name":"bikeshare_station_status","column_name":"num_docks_available","data_type":"INT64","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"num_docks_disabled","data_type":"INT64","is_nullable":"YES"}
+{"table_name":"bikeshare_station_status","column_name":"is_installed","data_type":"BOOL","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"is_renting","data_type":"BOOL","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"is_returning","data_type":"BOOL","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"last_reported","data_type":"INT64","is_nullable":"NO"}
+{"table_name":"bikeshare_station_status","column_name":"num_ebikes_available","data_type":"INT64","is_nullable":"YES"}
+{"table_name":"bikeshare_station_status","column_name":"eightd_has_available_keys","data_type":"BOOL","is_nullable":"YES"}

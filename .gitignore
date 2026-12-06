@@ -1,3 +1,4 @@
 # dbt build artifacts & logs
 target/
 logs/
+dbt_internal_packages/

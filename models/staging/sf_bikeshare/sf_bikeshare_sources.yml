@@ -92,3 +92,42 @@ sources:
             description: Whether the station has a physical kiosk (BOOL).
           - name: station_geom
             description: BigQuery GEOGRAPHY point representing the station location (GEOGRAPHY).
+
+      - name: bikeshare_regions
+        description: >
+          Raw San Francisco bikeshare geographic regions reference table
+          mapping region identifiers to region names.
+        columns:
+          - name: region_id
+            description: Unique numeric identifier of the geographic region (INT64, REQUIRED).
+          - name: name
+            description: Public display name of the geographic region (STRING, REQUIRED).
+
+      - name: bikeshare_station_status
+        description: >
+          Raw San Francisco bikeshare station status snapshot including
+          real-time bike and dock availability, operational flags, and report
+          epoch timestamp.
+        columns:
+          - name: station_id
+            description: Unique identifier of the bikeshare station (STRING, REQUIRED).
+          - name: num_bikes_available
+            description: Number of bikes available for rental at the station (INT64, REQUIRED).
+          - name: num_bikes_disabled
+            description: Number of disabled bikes at the station (INT64).
+          - name: num_docks_available
+            description: Number of empty docks available for returning bikes at the station (INT64, REQUIRED).
+          - name: num_docks_disabled
+            description: Number of disabled docks at the station (INT64).
+          - name: is_installed
+            description: Whether the station is currently installed on the street (BOOL, REQUIRED).
+          - name: is_renting
+            description: Whether the station is currently renting bikes (BOOL, REQUIRED).
+          - name: is_returning
+            description: Whether the station is currently accepting bike returns (BOOL, REQUIRED).
+          - name: last_reported
+            description: Timestamp when the station status was last reported, stored as Unix epoch seconds (INT64, REQUIRED).
+          - name: num_ebikes_available
+            description: Number of electric bikes available for rental at the station (INT64).
+          - name: eightd_has_available_keys
+            description: Whether the station has 8D keys available (BOOL).

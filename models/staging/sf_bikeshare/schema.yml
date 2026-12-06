@@ -180,3 +180,96 @@ models:
         description: >
           BigQuery GEOGRAPHY point representing the station coordinates.
           Nullable.
+
+  - name: stg_bikeshare__regions
+    description: >
+      Staging model for San Francisco bikeshare geographic regions sourced from
+      bigquery-public-data.san_francisco_bikeshare.bikeshare_regions. Selects
+      all columns explicitly and cleans the non-key string field with
+      nullif(trim(...), '') while preserving case, with no no-op casts and no
+      table joins. Grain: one row per region_id.
+    columns:
+      - name: region_id
+        description: >
+          Unique numeric identifier of the geographic region (INT64). Primary
+          key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: >
+          Cleaned public display name of the geographic region (STRING); empty
+          or whitespace-only values converted to NULL.
+        data_tests:
+          - not_null
+
+  - name: stg_bikeshare__station_status
+    description: >
+      Staging model for San Francisco bikeshare station status sourced from
+      bigquery-public-data.san_francisco_bikeshare.bikeshare_station_status.
+      Selects all columns explicitly and converts last_reported from Unix epoch
+      seconds (INT64) to a UTC TIMESTAMP using timestamp_seconds(last_reported),
+      with no no-op casts and no table joins. Grain: one row per station_id.
+    columns:
+      - name: station_id
+        description: >
+          Unique identifier of the bikeshare station (STRING). Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: num_bikes_available
+        description: >
+          Number of bikes available for rental at the station (INT64).
+        data_tests:
+          - not_null
+
+      - name: num_bikes_disabled
+        description: >
+          Number of disabled bikes at the station (INT64). Nullable.
+
+      - name: num_docks_available
+        description: >
+          Number of empty docks available for returning bikes at the station
+          (INT64).
+        data_tests:
+          - not_null
+
+      - name: num_docks_disabled
+        description: >
+          Number of disabled docks at the station (INT64). Nullable.
+
+      - name: is_installed
+        description: >
+          Whether the station is currently installed on the street (BOOL).
+        data_tests:
+          - not_null
+
+      - name: is_renting
+        description: >
+          Whether the station is currently renting bikes (BOOL).
+        data_tests:
+          - not_null
+
+      - name: is_returning
+        description: >
+          Whether the station is currently accepting bike returns (BOOL).
+        data_tests:
+          - not_null
+
+      - name: last_reported
+        description: >
+          Station status report timestamp in UTC (TIMESTAMP), converted from
+          source Unix epoch seconds using timestamp_seconds(last_reported).
+        data_tests:
+          - not_null
+
+      - name: num_ebikes_available
+        description: >
+          Number of electric bikes available for rental at the station (INT64).
+          Nullable.
+
+      - name: eightd_has_available_keys
+        description: >
+          Whether the station has 8D keys available (BOOL). Nullable.
