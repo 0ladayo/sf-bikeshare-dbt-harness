@@ -1,0 +1,94 @@
+version: 2
+
+sources:
+  - name: sf_bikeshare
+    database: bigquery-public-data
+    schema: san_francisco_bikeshare
+    description: >
+      San Francisco Bay Area Bikeshare public dataset in BigQuery
+      (bigquery-public-data.san_francisco_bikeshare).
+    tables:
+      - name: bikeshare_trips
+        description: >
+          Raw San Francisco bikeshare trip records including trip timestamps,
+          duration, start/end stations, bike identifier, and rider metadata.
+        columns:
+          - name: trip_id
+            description: Unique numeric identifier of the bike trip stored as STRING (REQUIRED).
+          - name: duration_sec
+            description: Duration of the trip in seconds (INT64).
+          - name: start_date
+            description: Trip start date and time in UTC (TIMESTAMP).
+          - name: start_station_name
+            description: Name of the trip start station (STRING).
+          - name: start_station_id
+            description: Numeric identifier of the trip start station (INT64).
+          - name: end_date
+            description: Trip end date and time in UTC (TIMESTAMP).
+          - name: end_station_name
+            description: Name of the trip end station (STRING).
+          - name: end_station_id
+            description: Numeric identifier of the trip end station (INT64).
+          - name: bike_number
+            description: Identifier of the bicycle used for the trip (INT64).
+          - name: zip_code
+            description: >
+              Home zip code of the subscriber; manually entered by customers at
+              kiosks and often null or unreliable (STRING).
+          - name: subscriber_type
+            description: >
+              Rider membership type: Subscriber (annual or 30-day member) or
+              Customer (24-hour or 3-day member) (STRING).
+          - name: c_subscription_type
+            description: Legacy/auxiliary subscription type indicator (STRING).
+          - name: start_station_latitude
+            description: Latitude of the start station in decimal degrees (FLOAT64).
+          - name: start_station_longitude
+            description: Longitude of the start station in decimal degrees (FLOAT64).
+          - name: end_station_latitude
+            description: Latitude of the end station in decimal degrees (FLOAT64).
+          - name: end_station_longitude
+            description: Longitude of the end station in decimal degrees (FLOAT64).
+          - name: member_birth_year
+            description: Four-digit birth year of the rider when available (INT64).
+          - name: member_gender
+            description: Self-reported gender of the rider when available (STRING).
+          - name: bike_share_for_all_trip
+            description: >
+              Indicator of whether the trip was part of the Bike Share for All
+              program (STRING).
+          - name: start_station_geom
+            description: BigQuery GEOGRAPHY point for the start station (GEOGRAPHY).
+          - name: end_station_geom
+            description: BigQuery GEOGRAPHY point for the end station (GEOGRAPHY).
+
+      - name: bikeshare_station_info
+        description: >
+          Raw San Francisco bikeshare station directory metadata including
+          station coordinates, capacity, kiosk availability, and spatial
+          geometry.
+        columns:
+          - name: station_id
+            description: Unique identifier of the bikeshare station (STRING, REQUIRED).
+          - name: name
+            description: Public display name of the station (STRING, REQUIRED).
+          - name: short_name
+            description: Short name or publisher code for the station (STRING).
+          - name: lat
+            description: WGS 84 latitude of the station in decimal degrees (FLOAT64, REQUIRED).
+          - name: lon
+            description: WGS 84 longitude of the station in decimal degrees (FLOAT64, REQUIRED).
+          - name: region_id
+            description: Identifier of the geographic region where the station is located (INT64).
+          - name: rental_methods
+            description: Payment methods accepted at the station as published in GBFS (STRING).
+          - name: capacity
+            description: Total number of docking points installed at the station (INT64).
+          - name: external_id
+            description: External system identifier for the station (STRING).
+          - name: eightd_has_key_dispenser
+            description: Whether the station has an 8D key dispenser (BOOL).
+          - name: has_kiosk
+            description: Whether the station has a physical kiosk (BOOL).
+          - name: station_geom
+            description: BigQuery GEOGRAPHY point representing the station location (GEOGRAPHY).

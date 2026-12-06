@@ -1,0 +1,182 @@
+version: 2
+
+models:
+  - name: stg_bikeshare__trips
+    description: >
+      Staging model for San Francisco bikeshare trips sourced from
+      bigquery-public-data.san_francisco_bikeshare.bikeshare_trips. Selects all
+      columns explicitly, cleans non-key string fields with nullif(trim(...), '')
+      while preserving case, and casts start_station_id and end_station_id from
+      INT64 to STRING to align with station_id in stg_bikeshare__station_info.
+      Performs no table joins or aggregations. Grain: one row per trip_id.
+    columns:
+      - name: trip_id
+        description: >
+          Unique identifier of the bike trip (STRING). Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: duration_sec
+        description: >
+          Trip duration in seconds (INT64).
+
+      - name: start_date
+        description: >
+          Trip start timestamp in UTC (TIMESTAMP).
+
+      - name: start_station_name
+        description: >
+          Cleaned public name of the trip start station (STRING); empty or
+          whitespace-only values converted to NULL.
+
+      - name: start_station_id
+        description: >
+          Start station identifier cast from INT64 to STRING to align with
+          stg_bikeshare__station_info.station_id.
+
+      - name: end_date
+        description: >
+          Trip end timestamp in UTC (TIMESTAMP).
+
+      - name: end_station_name
+        description: >
+          Cleaned public name of the trip end station (STRING); empty or
+          whitespace-only values converted to NULL.
+
+      - name: end_station_id
+        description: >
+          End station identifier cast from INT64 to STRING to align with
+          stg_bikeshare__station_info.station_id.
+
+      - name: bike_number
+        description: >
+          Numeric identifier of the bicycle used for the trip (INT64).
+
+      - name: zip_code
+        description: >
+          Cleaned home zip code of the subscriber (STRING); empty or
+          whitespace-only values converted to NULL. Nullable.
+
+      - name: subscriber_type
+        description: >
+          Cleaned rider membership category, such as Subscriber or Customer
+          (STRING); empty or whitespace-only values converted to NULL.
+
+      - name: c_subscription_type
+        description: >
+          Cleaned legacy/auxiliary subscription type indicator (STRING); empty
+          or whitespace-only values converted to NULL. Nullable.
+
+      - name: start_station_latitude
+        description: >
+          Latitude of the start station in decimal degrees (FLOAT64). Nullable.
+
+      - name: start_station_longitude
+        description: >
+          Longitude of the start station in decimal degrees (FLOAT64). Nullable.
+
+      - name: end_station_latitude
+        description: >
+          Latitude of the end station in decimal degrees (FLOAT64). Nullable.
+
+      - name: end_station_longitude
+        description: >
+          Longitude of the end station in decimal degrees (FLOAT64). Nullable.
+
+      - name: member_birth_year
+        description: >
+          Four-digit birth year of the rider (INT64). Nullable.
+
+      - name: member_gender
+        description: >
+          Cleaned self-reported gender of the rider (STRING); empty or
+          whitespace-only values converted to NULL. Nullable.
+
+      - name: bike_share_for_all_trip
+        description: >
+          Cleaned indicator of whether the trip was part of the Bike Share for
+          All program (STRING); empty or whitespace-only values converted to
+          NULL. Nullable.
+
+      - name: start_station_geom
+        description: >
+          BigQuery GEOGRAPHY point representing the start station coordinates.
+          Nullable.
+
+      - name: end_station_geom
+        description: >
+          BigQuery GEOGRAPHY point representing the end station coordinates.
+          Nullable.
+
+  - name: stg_bikeshare__station_info
+    description: >
+      Staging model for San Francisco bikeshare station metadata sourced from
+      bigquery-public-data.san_francisco_bikeshare.bikeshare_station_info.
+      Selects all columns explicitly and cleans non-key string fields with
+      nullif(trim(...), '') while preserving case, with no no-op casts and no
+      table joins. Grain: one row per station_id.
+    columns:
+      - name: station_id
+        description: >
+          Unique identifier of the bikeshare station (STRING). Primary key.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: name
+        description: >
+          Cleaned public display name of the bikeshare station (STRING); empty
+          or whitespace-only values converted to NULL.
+        data_tests:
+          - not_null
+
+      - name: short_name
+        description: >
+          Cleaned short station code used by the publisher (STRING); empty or
+          whitespace-only values converted to NULL.
+
+      - name: lat
+        description: >
+          WGS 84 latitude of the station in decimal degrees (FLOAT64).
+        data_tests:
+          - not_null
+
+      - name: lon
+        description: >
+          WGS 84 longitude of the station in decimal degrees (FLOAT64).
+        data_tests:
+          - not_null
+
+      - name: region_id
+        description: >
+          Numeric identifier of the geographic region containing the station
+          (INT64). Nullable.
+
+      - name: rental_methods
+        description: >
+          Cleaned payment methods accepted at the station (STRING); empty or
+          whitespace-only values converted to NULL. Nullable.
+
+      - name: capacity
+        description: >
+          Total number of docking points installed at the station (INT64).
+          Nullable.
+
+      - name: external_id
+        description: >
+          Cleaned external identifier for the station (STRING); empty or
+          whitespace-only values converted to NULL. Nullable.
+
+      - name: eightd_has_key_dispenser
+        description: >
+          Whether the station includes an 8D key dispenser (BOOL). Nullable.
+
+      - name: has_kiosk
+        description: >
+          Whether the station has a physical kiosk (BOOL). Nullable.
+
+      - name: station_geom
+        description: >
+          BigQuery GEOGRAPHY point representing the station coordinates.
+          Nullable.

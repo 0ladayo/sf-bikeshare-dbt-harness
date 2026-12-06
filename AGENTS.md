@@ -1,0 +1,28 @@
+# Project Rules
+
+## Commands
+- dbt compile --static-analysis strict
+- dbt test --select ...
+
+## Stack
+- BigQuery (US)
+- dbt version: 2.0.13
+- dataset: `bigquery-public-data.san_francisco_bikeshare`
+- data_tests: syntax
+
+## Naming Rules
+- stg_bikeshare__<entity>.sql
+
+
+## Always / Ask first / Never boundaries
+
+- Always: Separate sf_bikeshare_sources.yml from schema.yml; explicit columns (no SELECT *); cast INT64 station IDs in trips to STRING; clean non-key strings with nullif(trim(...), ''); avoid no-op casts; document BigQuery TIMESTAMP accurately as UTC; compile after SQL edits. 
+
+- Ask first: Before adding not_null or unique tests on nullable/unverified columns or renaming source columns.
+
+- Never: Touch models/marts/ (human-owned), invent row counts or unverified profiling stats in descriptions, declare unexecuted tests as passing, or comment out failing tests. No joins in staging
+
+- no config(materialized=...) blocks inside staging .sql files, because dbt_project.yml owns staging materialization.
+
+## Verification
+No staging task is complete until dbt compile --static-analysis strict exits 0 (and any declared tests actually run via dbt test).
