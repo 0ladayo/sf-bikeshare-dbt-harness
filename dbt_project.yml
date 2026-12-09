@@ -9,7 +9,7 @@ seed-paths: ["seeds"]
 macro-paths: ["macros"]
 
 
-clean-targets:   
+clean-targets:
   - "target"
   - "dbt_packages"
 
@@ -17,7 +17,5 @@ models:
   sanfrancisco-bikeshare:
     staging:
       +materialized: view
-    intermediate:
-      +materialized: ephemeral
     marts:
       +materialized: table
